@@ -15,7 +15,8 @@ endif
 
 " g:delve_cache_path sets the default vim-delve cache path for breakpoint files.
 if !exists("g:delve_cache_path")
-    let g:delve_cache_path = $HOME ."/.cache/". v:progname ."/vim-delve"
+    let progname = matchstr(v:progname, '^\S\+')
+    let g:delve_cache_path = $HOME ."/.cache/". progname ."/vim-delve"
 endif
 
 " g:delve_backend is setting the backend to use for the dlv commands.
